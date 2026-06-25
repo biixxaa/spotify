@@ -31,6 +31,251 @@
   --transition-fast: all 0.15s ease;
 }
 
+/* Light Theme variables mapping Cool Teal and Ivory White */
+.light-theme {
+  --bg-base: #FFFCEF;
+  --bg-sidebar: #f6f3e4;
+  --bg-surface: rgba(92, 137, 157, 0.08);
+  --bg-surface-hover: rgba(92, 137, 157, 0.16);
+  --bg-surface-active: rgba(92, 137, 157, 0.24);
+  --border-color: rgba(92, 137, 157, 0.15);
+  --border-glow: rgba(92, 137, 157, 0.3);
+
+  --primary: #5C899D;
+  --primary-hover: #487285;
+  --secondary: #487285;
+  --secondary-hover: #375968;
+  --accent-pink: #d946ef;
+  --danger: #ef4444;
+  --success: #10b981;
+
+  --text-main: #2b3d45;
+  --text-muted: #5a737f;
+  --text-dim: #849ca8;
+}
+
+/* Light Theme overrides */
+.light-theme #app {
+  background: radial-gradient(circle at 50% 0%, #eef6f9 0%, var(--bg-base) 80%);
+}
+
+.light-theme .logo-text {
+  background: linear-gradient(135deg, #2b3d45 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light-theme input[type="url"],
+.light-theme input[type="text"] {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.light-theme input[type="url"]:focus,
+.light-theme input[type="text"]:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(92, 137, 157, 0.2);
+}
+
+.light-theme .tracks-table th {
+  background: rgba(92, 137, 157, 0.08);
+  color: var(--text-muted);
+}
+
+.light-theme .stage-panel {
+  background: rgba(246, 243, 228, 0.75);
+}
+
+.light-theme .player-bar {
+  background: rgba(255, 252, 239, 0.85);
+  box-shadow: 0 -8px 24px rgba(92, 137, 157, 0.1);
+}
+
+.light-theme .btn-play-pause {
+  background: var(--text-main);
+  color: var(--bg-base);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.light-theme .btn-play-pause:hover {
+  background: var(--primary-hover);
+  color: #fff;
+}
+
+.light-theme .vinyl-center {
+  background: var(--bg-base);
+}
+
+/* Custom Scrollbar Light Theme */
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(92, 137, 157, 0.2);
+}
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 137, 157, 0.45);
+}
+
+/* Range Sliders Light Theme */
+.light-theme .progress-slider,
+.light-theme .volume-slider {
+  background: rgba(92, 137, 157, 0.2);
+}
+.light-theme .progress-slider:hover,
+.light-theme .volume-slider:hover {
+  background: rgba(92, 137, 157, 0.35);
+}
+.light-theme .progress-slider::-webkit-slider-thumb,
+.light-theme .volume-slider::-webkit-slider-thumb {
+  background: var(--primary);
+  box-shadow: 0 2px 6px rgba(92, 137, 157, 0.3);
+}
+
+/* Button & Import Zone Light Theme Customizations */
+.light-theme .import-zone:hover {
+  background-color: rgba(92, 137, 157, 0.08);
+  border-color: var(--primary);
+}
+.light-theme .btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary-hover) 100%);
+  box-shadow: 0 4px 12px rgba(92, 137, 157, 0.3);
+}
+.light-theme .btn-primary:hover {
+  box-shadow: 0 6px 16px rgba(92, 137, 157, 0.4);
+}
+.light-theme .card-icon-container.local-bg {
+  background: rgba(92, 137, 157, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(92, 137, 157, 0.2);
+}
+
+/* Sun/Moon icon visibility toggling */
+.light-theme .sun-icon {
+  display: none !important;
+}
+.light-theme .moon-icon {
+  display: block !important;
+}
+body:not(.light-theme) .sun-icon {
+  display: block !important;
+}
+body:not(.light-theme) .moon-icon {
+  display: none !important;
+}
+
+/* Logo flex helper */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Mobile Header (Hidden on Desktop) */
+.mobile-header {
+  display: none;
+  grid-area: header;
+  background-color: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 56px;
+  position: relative;
+  z-index: 102;
+}
+
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-logo .logo-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.mobile-logo .logo-text {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.mobile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.25s ease;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* Mobile specific controls inside Now Playing Stage */
+.stage-mobile-controls {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.light-theme .stage-mobile-controls {
+  background: rgba(92, 137, 157, 0.04);
+}
+
+.stage-mobile-controls .progress-bar-container {
+  max-width: 100%;
+  width: 100%;
+}
+
+.stage-mobile-controls .control-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stage-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.stage-options .volume-container {
+  width: 100%;
+  max-width: 160px;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -1228,26 +1473,111 @@ input[type="url"]:focus, input[type="text"]:focus {
 
 @media (max-width: 768px) {
   #app {
-    grid-template-columns: 0px 1fr 0px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "player";
+    background: var(--bg-base);
   }
+
+  .mobile-header {
+    display: flex;
+  }
+
+  .main-content {
+    padding: 24px 16px;
+  }
+
+  .welcome-header h1 {
+    font-size: 28px;
+  }
+
+  .welcome-header p {
+    font-size: 14px;
+  }
+
   .sidebar {
     position: fixed;
     top: 0;
     left: 0;
-    bottom: var(--player-height);
+    bottom: 0;
     width: var(--sidebar-width);
     z-index: 101;
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
   }
+  
   .sidebar.mobile-open {
     transform: translateX(0);
   }
-  .player-bar {
-    grid-template-columns: 1fr 1fr;
-    padding: 0 16px;
+
+  /* Stage drawer covers screen on mobile */
+  .stage-panel {
+    position: fixed;
+    top: 56px; /* below mobile header */
+    right: 0;
+    bottom: var(--player-height);
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 56px - var(--player-height));
+    z-index: 99;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+    border-left: none;
   }
+
+  #app:not(.stage-collapsed) .stage-panel {
+    transform: translateX(0);
+  }
+
+  /* Show mobile controls in stage panel */
+  .stage-mobile-controls {
+    display: flex;
+  }
+
+  /* Bottom Player Bar mobile compact version */
+  .player-bar {
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+    height: auto;
+    gap: 12px;
+  }
+
+  .player-track-info {
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .player-album-art {
+    width: 44px;
+    height: 44px;
+  }
+
+  .player-metadata {
+    max-width: 150px;
+  }
+
+  /* Compact controls directly in player bar: only play/pause and next */
+  .player-controls-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .player-controls-container .progress-bar-container,
+  .player-controls-container #player-shuffle-btn,
+  .player-controls-container #player-repeat-btn,
+  .player-controls-container #player-prev-btn {
+    display: none !important;
+  }
+
   .player-options-container {
-    display: none;
+    display: none !important;
   }
 }

@@ -78,6 +78,15 @@ const DOM = {
   stageTrackTitle: document.getElementById('stage-track-title'),
   stageTrackArtist: document.getElementById('stage-track-artist'),
   stageStars: document.getElementById('stage-stars'),
+
+  // Theme & Mobile layout elements
+  themeToggleBtn: document.getElementById('theme-toggle-btn'),
+  mobileThemeToggleBtn: document.getElementById('mobile-theme-toggle-btn'),
+  mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+  mobileStageToggleBtn: document.getElementById('mobile-stage-toggle-btn'),
+  sidebarOverlay: document.getElementById('sidebar-overlay'),
+  sidebar: document.querySelector('.sidebar'),
+  playerTrackInfo: document.querySelector('.player-track-info'),
 };
 
 // Initialize Application
@@ -92,6 +101,7 @@ async function init() {
   visualizer.init(DOM.visualizerCanvas);
 
   // Set up listeners
+  setupTheme();
   setupNavigation();
   setupImports();
   setupPlayerControls();
@@ -101,30 +111,96 @@ async function init() {
   await loadViews();
 }
 
-// Nav Menu Views Toggling
+// Theme Setup and Toggling
+function setupTheme() {
+  // Check localStorage and initialize
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
+  } else {
+    document.body.classList.remove('light-theme');
+  }
+
+  const toggleTheme = () => {
+    document.body.classList.toggle('light-theme');
+    const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+    localStorage.setItem('theme', currentTheme);
+  };
+
+  if (DOM.themeToggleBtn) {
+    DOM.themeToggleBtn.addEventListener('click', toggleTheme);
+  }
+  if (DOM.mobileThemeToggleBtn) {
+    DOM.mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+  }
+}
+
+// Nav Menu Views Toggling & Mobile Drawers
 function setupNavigation() {
+  // Navigation tabs click listeners
   DOM.navItems.forEach(btn => {
     btn.addEventListener('click', () => {
       const view = btn.dataset.view;
       switchView(view);
+      // Close sidebar drawer on mobile after navigation
+      if (DOM.sidebar) DOM.sidebar.classList.remove('mobile-open');
+      if (DOM.sidebarOverlay) DOM.sidebarOverlay.classList.remove('active');
     });
   });
 
   DOM.sidebarImportBtn.addEventListener('click', () => {
     switchView('home');
     DOM.fileInput.click();
+    // Close sidebar drawer on mobile
+    if (DOM.sidebar) DOM.sidebar.classList.remove('mobile-open');
+    if (DOM.sidebarOverlay) DOM.sidebarOverlay.classList.remove('active');
   });
 
-  // Stage close drawer button
+  // Mobile menu drawer open button
+  if (DOM.mobileMenuBtn) {
+    DOM.mobileMenuBtn.addEventListener('click', () => {
+      if (DOM.sidebar) DOM.sidebar.classList.add('mobile-open');
+      if (DOM.sidebarOverlay) DOM.sidebarOverlay.classList.add('active');
+    });
+  }
+
+  // Mobile sidebar overlay close click
+  if (DOM.sidebarOverlay) {
+    DOM.sidebarOverlay.addEventListener('click', () => {
+      if (DOM.sidebar) DOM.sidebar.classList.remove('mobile-open');
+      DOM.sidebarOverlay.classList.remove('active');
+    });
+  }
+
+  // Stage close drawer button (Desktop/General)
   DOM.toggleStageView.addEventListener('click', () => {
     DOM.app.classList.toggle('stage-collapsed');
     DOM.playerStageToggleBtn.classList.toggle('active', !DOM.app.classList.contains('stage-collapsed'));
   });
 
+  // Stage open button (Desktop footer)
   DOM.playerStageToggleBtn.addEventListener('click', () => {
     DOM.app.classList.toggle('stage-collapsed');
     DOM.playerStageToggleBtn.classList.toggle('active', !DOM.app.classList.contains('stage-collapsed'));
   });
+
+  // Mobile stage toggle button (header)
+  if (DOM.mobileStageToggleBtn) {
+    DOM.mobileStageToggleBtn.addEventListener('click', () => {
+      DOM.app.classList.toggle('stage-collapsed');
+      DOM.playerStageToggleBtn.classList.toggle('active', !DOM.app.classList.contains('stage-collapsed'));
+    });
+  }
+
+  // Expand stage drawer on mobile when clicking player track info in bottom bar
+  if (DOM.playerTrackInfo) {
+    DOM.playerTrackInfo.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        DOM.app.classList.remove('stage-collapsed');
+        DOM.playerStageToggleBtn.classList.add('active');
+      }
+    });
+  }
 }
 
 function switchView(viewName) {

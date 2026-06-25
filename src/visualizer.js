@@ -75,7 +75,8 @@ export const visualizer = {
       const height = canvas.height;
       
       // Clear with motion blur trail
-      ctx.fillStyle = 'rgba(6, 4, 10, 0.15)';
+      const isLightTheme = document.body.classList.contains('light-theme');
+      ctx.fillStyle = isLightTheme ? 'rgba(255, 252, 239, 0.15)' : 'rgba(6, 4, 10, 0.15)';
       ctx.fillRect(0, 0, width, height);
 
       const isPlaying = player.isPlaying();
