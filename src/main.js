@@ -1,4 +1,3 @@
-import './style.css';
 import { initDB, addTrack, getAllTracks, deleteTrack, updateTrackRating, toggleTrackFavorite, addToHistory, getHistory, clearHistory } from './db.js';
 import { player, extractYouTubeId } from './player.js';
 import { visualizer } from './visualizer.js';
